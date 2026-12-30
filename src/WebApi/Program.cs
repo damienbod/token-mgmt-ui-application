@@ -40,9 +40,12 @@ builder.Services.AddControllers();
 builder.Services.AddAuthentication()
     .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
     {
-        options.Authority = "https://localhost:5016/";
+        options.Authority = builder.Configuration["WebOidcAuthority"];
         options.Audience = "rs_myccscope";
     });
+
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Validate(options => !string.IsNullOrWhiteSpace(options.Authority), "WebOidcAuthority configuration is required.");
 
 builder.Services.AddOpenApi(options =>
 {

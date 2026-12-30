@@ -59,7 +59,7 @@ public class ApplicationAccessTokenCache
         {
             var disco = await HttpClientDiscoveryExtensions.GetDiscoveryDocumentAsync(
                 _httpClient,
-                _configuration["OpenIDConnectSettings:Authority"]);
+                _configuration["WebOidcAuthority"]);
 
             if (disco.IsError)
             {
