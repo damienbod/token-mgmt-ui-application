@@ -24,4 +24,8 @@
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Oidc.ServiceDefaults\Oidc.ServiceDefaults.csproj" />
+  </ItemGroup>
+
 </Project>
