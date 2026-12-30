@@ -1,5 +1,7 @@
 # ASP.NET Core application access token management
 
+[![.NET](https://github.com/damienbod/token-mgmt-ui-application/actions/workflows/dotnet.yml/badge.svg)](https://github.com/damienbod/token-mgmt-ui-application/actions/workflows/dotnet.yml)
+
 Managing application access tokens in an ASP.NET Core web application. Any application with or without a user can use application access tokens as long as the application can persist the tokens in a safe way.
 
 ## Setup 
