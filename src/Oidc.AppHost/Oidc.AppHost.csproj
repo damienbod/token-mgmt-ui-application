@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AspireUseCliBundle>true</AspireUseCliBundle>
-    <UserSecretsId>39316fc2-4a8a-41e0-a82c-d7ab81c0ca2d</UserSecretsId>
+    <UserSecretsId>0048f187-e659-4a8c-aa5a-3eda370998cf</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
