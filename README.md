@@ -6,7 +6,9 @@ Managing application access tokens in an ASP.NET Core web application. Any appli
 
 An ASP.NET Core web application authenticates users using OpenID Connect. Separately, it uses the OAuth client credentials flow to obtain an application access token for the API. This flow requires a client that can keep a secret. The application token is cached in memory and sent as a bearer token to the API; it is not a delegated user token.
 
-The identity provider registers `CC` for the `myccscope` scope, which produces tokens for the `rs_myccscope` API audience. Set the Aspire secret parameter `ApplicationClientSecret` (or the identity provider configuration value of the same name when running it independently) to the client secret used by `ApplicationUsersService`. The checked-in UI credential is for local demonstration only; use a strong secret stored outside source control for real deployments. The interactive OIDC client remains separate and uses the configured `WebOidcClientId` and `WebOidcClientSecret`.
+The identity provider registers `CC` for the `myccscope` scope, which produces tokens for the `rs_myccscope` API audience. Configure the Aspire parameters `WebOidcAuthority`, `WebOidcClientId`, `WebOidcClientSecret`, and `ApplicationClientSecret`; use strong secrets stored outside source control. The AppHost passes the same application secret to the UI and identity provider, and supplies the UI with the API's HTTPS endpoint. The interactive OIDC client remains separate from the application client.
+
+When running projects independently, supply these same configuration keys through environment variables or another secure configuration provider. The UI also requires `ProtectedApiUrl`, and the API requires `WebOidcAuthority`.
 
 ![ASP.NET Core application access token management](https://github.com/damienbod/token-mgmt-ui-application/blob/main/images/context.png)
 

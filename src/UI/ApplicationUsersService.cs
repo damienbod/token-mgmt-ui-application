@@ -26,12 +26,12 @@ public class ApplicationUsersService
         {
             var client = _clientFactory.CreateClient();
 
-            client.BaseAddress = new Uri(_configuration["AuthConfigurations:ProtectedApiUrl"]!);
+            client.BaseAddress = new Uri(_configuration["ProtectedApiUrl"]!);
 
             var access_token = await _apiTokenCacheClient.GetApiToken(
                 "CC",
                 "myccscope",
-                "cc_secret"
+                _configuration["ApplicationClientSecret"]!
             );
 
             client.SetBearerToken(access_token);

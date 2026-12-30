@@ -8,6 +8,14 @@ using Ui;
 
 var builder = WebApplication.CreateBuilder(args);
 
+foreach (var key in new[] { "WebOidcAuthority", "WebOidcClientId", "WebOidcClientSecret", "ApplicationClientSecret", "ProtectedApiUrl" })
+{
+    if (string.IsNullOrWhiteSpace(builder.Configuration[key]))
+    {
+        throw new InvalidOperationException($"{key} configuration is required.");
+    }
+}
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
@@ -21,10 +29,9 @@ builder.Services.AddAuthentication(options =>
     options.Scope.Add("myscope");
     options.Scope.Add("offline_access");
 
-    var oidcConfig = builder.Configuration.GetSection("OpenIDConnectSettings");
-    options.Authority = oidcConfig["Authority"];
-    options.ClientId = oidcConfig["ClientId"];
-    options.ClientSecret = oidcConfig["ClientSecret"];
+    options.Authority = builder.Configuration["WebOidcAuthority"];
+    options.ClientId = builder.Configuration["WebOidcClientId"];
+    options.ClientSecret = builder.Configuration["WebOidcClientSecret"];
     options.ResponseType = OpenIdConnectResponseType.Code;
     options.MapInboundClaims = false;
     options.TokenValidationParameters.NameClaimType = "name";
@@ -54,7 +61,7 @@ builder.Services.AddSecurityHeaderPolicies()
     {
         return SecurityHeadersDefinitions.GetHeaderPolicyCollection(
             builder.Environment.IsDevelopment(),
-            builder.Configuration["OpenIDConnectSettings:Authority"]);
+            builder.Configuration["WebOidcAuthority"]);
     });
 
 var app = builder.Build();
