@@ -20,6 +20,7 @@ var stsSigningPublicPemBase64 = builder.AddParameter("StsSigningPublicPemBase64"
 
 var webOidcClientId = builder.AddParameter("WebOidcClientId");
 var webOidcClientSecret = builder.AddParameter("WebOidcClientSecret", secret: true);
+var applicationClientSecret = builder.AddParameter("ApplicationClientSecret", secret: true);
 
 var env = builder.AddAzureContainerAppEnvironment("env");
 
@@ -69,6 +70,7 @@ idp = builder.AddDotnetProject(IDENTITY_PROVIDER, "../Idp/Idp.csproj")
     .WithEnvironment("UiUrl", uiUrl)
     .WithEnvironment("WebOidcClientId", webOidcClientId)
     .WithEnvironment("WebOidcClientSecret", webOidcClientSecret)
+    .WithEnvironment("ApplicationClientSecret", applicationClientSecret)
     .WithEnvironment("StsOidcWebClientPublicPemBase64", stsOidcWebClientPublicPemBase64)
     .WithEnvironment("StsSigningPrivatePemBase64", stsSigningPrivatePemBase64)
     .WithEnvironment("StsSigningPublicPemBase64", stsSigningPublicPemBase64)

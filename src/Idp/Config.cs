@@ -13,16 +13,17 @@ public static class Config
 
     public static IEnumerable<ApiScope> ApiScopes =>
     [
-        new ApiScope("scope-api")
+        new ApiScope("myscope"),
+        new ApiScope("myccscope")
     ];
 
     public static IEnumerable<ApiResource> GetApiResources()
     {
         return
         [
-            new ApiResource("api-rs", "Scope for API")
+            new ApiResource("rs_myccscope", "Application API")
             {
-                Scopes = { "scope-api" }
+                Scopes = { "myccscope" }
             },
         ];
     }
@@ -35,6 +36,11 @@ public static class Config
             ?? throw new InvalidOperationException($"{Consts.WebOidcClientId} configuration is required.");
         var webOidcClientSecret = configuration["WebOidcClientSecret"]
             ?? throw new InvalidOperationException("WebOidcClientSecret configuration is required.");
+        var applicationClientSecret = configuration["ApplicationClientSecret"];
+        if (string.IsNullOrWhiteSpace(applicationClientSecret))
+        {
+            throw new InvalidOperationException("ApplicationClientSecret configuration is required.");
+        }
 
         // Interactive client using code flow + PKCE.
         return [
@@ -56,7 +62,14 @@ public static class Config
                 PostLogoutRedirectUris = { $"{uiUrl}/signout-callback-oidc" },
 
                 AllowOfflineAccess = true,
-                AllowedScopes = { "openid", "profile", "offline_access", "scope-api" }
+                AllowedScopes = { "openid", "profile", "offline_access", "myscope" }
+            },
+            new Client
+            {
+                ClientId = "CC",
+                ClientSecrets = { new Secret(applicationClientSecret.Sha256()) },
+                AllowedGrantTypes = GrantTypes.ClientCredentials,
+                AllowedScopes = { "myccscope" }
             }
         ];
     }
